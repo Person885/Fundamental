@@ -195,7 +195,7 @@ export const calculateEffects: calculateEffectsType = {
     dischargeScaling: (research = player.researches[1][3], strangeness = player.strangeness[1][2]) => {
         let scale = (2 * research) + (strangeness / 2);
         if (player.inflation.vacuum) { scale += player.tree[1][4] / 2; }
-        return 10 - scale;
+        return 9.25 - scale;
     },
     dischargeCost: (scaling = global.dischargeInfo.scaling) => {
         let next = scaling ** player.discharge.current;
@@ -204,7 +204,7 @@ export const calculateEffects: calculateEffectsType = {
         return next;
     },
     dischargeBase: (research = player.researches[1][4]) => {
-        let base = (4 + research) / 2;
+        let base = (12 + research) / 2;
         if (player.challenges.active === 0) { base **= 0.5; }
         if (player.inflation.vacuum) { base += player.tree[1][4] / 10; }
         return base;
@@ -239,10 +239,11 @@ export const calculateEffects: calculateEffectsType = {
 
         if (player.challenges.active === 0 && player.toggles.supervoid) {
             effect **= 0.7;
-        } else if (effect > 1e4) { effect = (effect - 1e4) ** 0.7 + 1e4; }
+        } else if (effect > 1e4) { effect = (effect - 1e4) ** 0.7 + 1e4; 
+        if (effect > 1e50) {effect = 1e50}
         return effect;
     },
-    cloudsGain: () => player.challenges.active === 0 ? 0.4 : player.inflation.vacuum ? 0.5 : 0.6,
+    cloudsGain: () => player.challenges.active === 0 ? 0.4 : player.inflation.vacuum ? 0.6 : 0.5,
     S2Upgrade1: () => {
         const puddles = player.buildings[2][2];
         const maxTrue = Math.min(puddles.true, 200);
@@ -302,7 +303,7 @@ export const calculateEffects: calculateEffectsType = {
         if (player.strangeness[5][10] >= 3) { delay *= global.mergeInfo.galaxies / 100 + 1; }
         return delay;
     },
-    dustHardcap: () => (player.accretion.rank >= 5 ? 1e48 : 8e46) * calculateEffects.dustDelay(),
+    dustHardcap: () => (player.accretion.rank >= 5 ? 1e52 : 8e50) * calculateEffects.dustDelay(),
     mass: (post = false) => {
         let effect = player.collapse.mass;
         if (post && global.collapseInfo.newMass > effect) { effect = global.collapseInfo.newMass; }
@@ -349,9 +350,9 @@ export const calculateEffects: calculateEffectsType = {
     massGain: () => {
         const elements = player.elements;
 
-        let massGain = 0.004;
-        if (elements[3] >= 1) { massGain += 0.002; }
-        if (elements[5] >= 1) { massGain += 0.0002 * player.buildings[4][1].true; }
+        let massGain = 0.04;
+        if (elements[3] >= 1) { massGain += 0.02; }
+        if (elements[5] >= 1) { massGain += 0.002 * player.buildings[4][1].true; }
         massGain *= elements[15] >= 1 ? global.collapseInfo.trueStars : player.buildings[4][1].true;
         if (player.inflation.vacuum) {
             massGain = (massGain * (player.challenges.active === 0 ? 48 : 96)) + 1;
@@ -380,9 +381,9 @@ export const calculateEffects: calculateEffectsType = {
     S4Research1: (level = player.researches[4][1], transfer = player.researchesExtra[4][1]) => {
         if (level <= 0) { return 1; }
         return 1 + (transfer >= 1 ? 0.006 : 0.005) * (
-            level >= 11 ? (level + 92) / 16 :
-            level >= 8 ? (level + 41) / 8 :
-            level >= 6 ? (level + 17) / 4 :
+            level >= 11 ? (level + 92) / 20 :
+            level >= 8 ? (level + 41) / 10 :
+            level >= 6 ? (level + 17) / 5.5 :
             level >= 5 ? 5.5 : 1 + level
         );
     },
@@ -433,7 +434,7 @@ export const calculateEffects: calculateEffectsType = {
             return 1 + clusters / 10;
         }
     ],
-    groupsCost: () => 50 - calculateEffects.S5Extra5(),
+    groupsCost: () => 31 - calculateEffects.S5Extra5(),
     mergeScore: () => global.mergeInfo.galaxies + (player.merge.rewards[0] * 2) + (player.merge.rewards[1] * 4),
     mergeScorePost: (maxSafe = calculateEffects.mergeMaxResets(false)) => {
         const merge = player.merge;
@@ -516,7 +517,7 @@ export const calculateEffects: calculateEffectsType = {
             (player.milestones[1][0] >= 6 ? 2 : 1);
         if (interstellar) { base = (base + effectsCache.element26) * effectsCache.strangeMiltipliers; }
         if (quarks) {
-            base *= (1.4 ** player.strangeness[5][2]) * (calculateEffects.T0Inflation2() ** player.tree[0][2]) * (1.2 ** player.tree[1][1]);
+            base *= (1.05 ** player.strangeness[5][2]) * (calculateEffects.T0Inflation2() ** player.tree[0][2]) * (1.2 ** player.tree[1][1]);
             if (player.challenges.active === 1) {
                 const completions = player.challenges.stability;
                 base /= 2 ** Math.max(player.stage.resets + completions - 8, 0) * 2 ** completions;
@@ -722,7 +723,7 @@ export const assignBuildingsProduction = {
         const upgradesS3 = player.upgrades[3];
         const vacuum = player.inflation.vacuum;
 
-        let multiplier = (vacuum ? 2 : 8e-20) * (3 ** researchesS3[0]) * (2 ** researchesS3[3]) * (3 ** researchesS3[5]) * (1.11 ** player.researchesExtra[3][0]) * (calculateEffects.S3Extra1() ** global.accretionInfo.effective) * (1.8 ** player.strangeness[3][0]);
+        let multiplier = (vacuum ? 4000 : 8e-10) * (3 ** researchesS3[0]) * (2 ** researchesS3[3]) * (3 ** researchesS3[5]) * (1.11 ** player.researchesExtra[3][0]) * (calculateEffects.S3Extra1() ** global.accretionInfo.effective) * (1.8 ** player.strangeness[3][0]);
         if (vacuum) {
             multiplier *= calculateEffects.submersion();
             if (player.elements[4] >= 1) { multiplier *= 1.4; }
@@ -921,10 +922,10 @@ export const assignBuildingsProduction = {
         const strangeQuarks = player.strange[0][player.verses[0].current >= 13 ? 'total' : 'current'] + 1;
 
         stageBoost[1] = strangeQuarks ** (vacuum ? 0.26 : 0.22);
-        stageBoost[2] = strangeQuarks ** (vacuum ? 0.22 : 0.18);
+        stageBoost[2] = strangeQuarks ** (vacuum ? 0.2 : 0.1);
         stageBoost[3] = strangeQuarks ** (vacuum ? 0.68 : 0.76);
         stageBoost[4] = strangeQuarks ** (iron ? 0.32 : 0.16);
-        stageBoost[5] = strangeQuarks ** 0.06;
+        stageBoost[5] = strangeQuarks ** 0.07;
     },
     /** Strangelets */
     strange1: () => {
@@ -932,7 +933,7 @@ export const assignBuildingsProduction = {
         const strangelets = player.strange[1].current;
 
         information[0] = (Math.log2(strangelets + 2) - 1) / 100;
-        information[1] = strangelets ** 0.4 / 80 + 1;
+        information[1] = strangelets ** 0.5 / 80 + 1;
     }
 };
 
@@ -947,9 +948,9 @@ export const assignResetInformation = {
             energyType[4] = [0, 80, 160, 240, 320, 400];
             energyType[5] = [0, 400, 400, 2000];
 
-            energyType[1][1] += player.strangeness[1][7] * 2;
+            energyType[1][1] += player.strangeness[1][7] * 5;
             if (player.strangeness[5][10] >= 1) { energyType[5][3] *= 5; }
-        } else { energyType[1] = [0, 1, 5, 20]; }
+        } else { energyType[1] = [0, 3, 5, 20]; }
 
         let energyTrue = 0;
         for (let s = 1; s < (player.inflation.vacuum ? 6 : 2); s++) {
@@ -1045,7 +1046,7 @@ export const assignResetInformation = {
             Math.floor(global.mergeInfo.galaxies / requirement) - player.merge.rewards[0] :
             researchesExtra[1] >= 1 ? Math.floor(player.buildings[5][3].true / requirement) - player.merge.claimed[0] : 0;
         rewardCheck[1] = researchesExtra[4] >= 2 ?
-            Math.floor(global.mergeInfo.galaxies / 100) - player.merge.rewards[1] :
+            Math.floor(global.mergeInfo.galaxies / 27) - player.merge.rewards[1] :
             researchesExtra[4] >= 1 ? Math.floor(player.buildings[5][3].true / 100) - player.merge.claimed[1] : 0;
     },
     newFluid: (): number => {
@@ -1076,7 +1077,7 @@ export const assignResetInformation = {
     },
     /** Interstellar only, also assigns related cache */
     quarksGain: () => {
-        let multiplier = global.mergeInfo.galaxies + 1;
+        let multiplier = (global.mergeInfo.galaxies + 1) * 2;
         if (player.inflation.vacuum) {
             multiplier *= calculateEffects.S5Extra2(player.researchesExtra[5][2]);
             if (player.strangeness[2][9] >= 1 || player.tree[1][5] >= 1) { multiplier *= calculateEffects.S2Strange9(); }
@@ -1264,7 +1265,7 @@ export const calculateBuildingsCost = (index: number, stageIndex: number): Overl
         } else if (player.challenges.active === 0 && player.toggles.supervoid) { firstCost *= 100; }
     } else if (stageIndex === 5) {
         if (index === 3) {
-            if (player.elements[32] >= 1) { increase -= 0.01; }
+            if (player.elements[32] >= 1) { increase -= 0.05; }
             if (player.challenges.active === 0) {
                 increase += 0.05;
             } else if (player.challenges.active === 1) {
@@ -1325,7 +1326,7 @@ export const buyVerse = (index: number, auto = false): boolean => {
 
 export const calculateVerseCost = (index: number): number => {
     if (index !== 0) { return 2 + player.verses[1].true; }
-    let base = 120 * 1.5 ** calculateEffects.trueVerses();
+    let base = 120 * 1.25 ** calculateEffects.trueVerses();
     const maxSafe = calculateEffects.mergeMaxResets(false);
     if (player.merge.resets > maxSafe) { base *= (player.merge.resets + 1) / (maxSafe + 1); }
     return Math.ceil(base);
@@ -2058,7 +2059,7 @@ export const assignMaxLevel = (research: number, stageIndex: number, type: 'rese
                 if (player.elements[31] >= 1) { max++; }
                 if (player.elements[34] >= 1) { max++; }
             } else if (research === 2) {
-                max = player.elements[11] >= 1 ? 2 : 1;
+                max = player.elements[11] >= 1 ? 10 : 1;
             } else if (research === 5) {
                 max = player.elements[35] >= 1 ? 2 : 1;
             }
@@ -2173,7 +2174,7 @@ export const assignMaxLevel = (research: number, stageIndex: number, type: 'rese
                 max = 4 + player.strangeness[6][2];
                 if (player.inflation.vacuum) { max += Math.min(player.challenges.void[3], 4); }
             } else if (research === 3) {
-                max = player.inflation.vacuum && player.tree[1][7] >= 3 ? 4 : 2;
+                max = player.inflation.vacuum && player.tree[1][7] >= 3 ? 10 : 2;
             } else if (research === 4) {
                 max = 1;
                 if (player.inflation.vacuum) {
@@ -3363,7 +3364,7 @@ export const assignChallengeInformation = (index: number) => {
     }
 
     let time = (index === 1 ? 5400 :
-        (player.toggles.supervoid ? 1200 : 3600)) / (6 / (6 - player.tree[0][5]));
+        (player.toggles.supervoid ? 1200 : 86400)) / (6 / (6 - player.tree[0][5]));
     if (player.tree[0][0] === 1) { time /= 4; }
     info.time = time;
 };
