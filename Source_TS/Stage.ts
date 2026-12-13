@@ -239,10 +239,10 @@ export const calculateEffects: calculateEffectsType = {
 
         if (player.challenges.active === 0 && player.toggles.supervoid) {
             effect **= 0.7;
-        } else if (effect > 1e4) { effect = (effect - 1e4) ** 0.7 + 1e4; 
+        } else if (effect > 1e4) { effect = (effect - 1e4) ** 0.7 + 1e4 }; 
         if (effect > 1e50) {effect = 1e50}
         return effect;
-    }
+    },
     cloudsGain: () => player.challenges.active === 0 ? 0.4 : player.inflation.vacuum ? 0.6 : 0.5,
     S2Upgrade1: () => {
         const puddles = player.buildings[2][2];
