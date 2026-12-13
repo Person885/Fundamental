@@ -762,6 +762,7 @@ export const assignBuildingsProduction = {
         if (player.upgrades[3][3] === 1) { multiplier *= calculateEffects.S3Upgrade3() ** player.buildings[3][2].true; }
         if (player.upgrades[3][4] === 1) { multiplier *= 3; }
         if (player.strangeness[3][3] >= 1) { multiplier *= effectsCache.S3Strange3; }
+        if (multiplier>1e300) { multiplier = 1e300 }
         return (global.buildingsInfo.producing[3][2] = multiplier);
     },
     /** Protoplanets */
