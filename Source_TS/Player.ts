@@ -7,7 +7,7 @@ import { format, switchTab, updateCollapsePoints, visualProgressUnlocks } from '
 
 export const player: playerType = {
     version: 'v0.3.0',
-    fileName: 'Fundamental, [dateD.M.Y] [timeH-M-S], [stage]',
+    fileName: 'FundamentalMod, [dateD.M.Y] [timeH-M-S], [stage]',
     stage: {
         current: 1,
         active: 1,
