@@ -2525,7 +2525,6 @@ const endReset = (multiverse = false) => {
 /** Returns true for Auto, only if reset happened */
 export const stageResetCheck = (stageIndex: number, peak = false, quarks = null as number | null): boolean => {
     if (stageIndex === 5) {
-        if (player.challenges.active === 0 && player.toggles.supervoid) { return false; }
         if (player.elements[26] < 0.5) { return false; }
         assignResetInformation.quarksGain();
         if (peak) {
