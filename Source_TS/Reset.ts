@@ -10,6 +10,7 @@ export const reset = (type: 'discharge' | 'vaporization' | 'rank' | 'collapse' |
 
     if (type === 'galaxy') {
         const universes = player.verses[0].current;
+        player.merge.since = 0;
         if (universes>=34) { return; }
         const elements = player.elements;
 
