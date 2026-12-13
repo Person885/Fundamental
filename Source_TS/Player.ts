@@ -330,7 +330,7 @@ export const global: globalType = {
         ],
         firstCost: [
             [],
-            [0, 0.005476, 6, 3, 24, 3],
+            [0, 0.005476, 3, 1.5, 12, 1.5],
             [0, 2.7753108348135e-3, 100, 1e7, 1e18, 1e23, 2.676e25],
             [0, 1e-19, 1e-9, 1e21, 1e17, 1e22],
             [0, 1, 1e5, 1e15, 1e27, 1e50],
@@ -341,10 +341,10 @@ export const global: globalType = {
         increase: [
             [],
             [0, 1.4, 1.4, 1.4, 1.4, 1.4],
-            [0, 1.15, 1.2, 1.25, 1.35, 1.4, 4],
-            [0, 1.15, 1.25, 1.35, 10, 10],
-            [0, 1.4, 1.55, 1.70, 1.85, 2],
-            [0, 2, 2, 1.11],
+            [0, 1.1, 1.1, 1.25, 1.35, 1.4, 4],
+            [0, 1.25, 1.25, 1.35, 10, 10],
+            [0, 1.25, 1.4, 1.55, 1.70, 1.85],
+            [0, 4, 4, 1.1],
             [0, 1.4]
         ],
         producing: [[]] as unknown as globalType['buildingsInfo']['producing']
@@ -390,7 +390,7 @@ export const global: globalType = {
                 () => "Unlock the full strength of 'Nuclear fusion' and increase effective Energy by 2."
             ],
             cost: [],
-            firstCost: [40, 60, 100, 120, 180, 360, 1200, 3600, 12000, 80000, 2.4e6],
+            firstCost: [20, 30, 50, 60, 90, 180, 1200, 3600, 12000, 80000, 2.4e6],
             maxActive: 10
         }, { //Stage 2
             name: [
@@ -425,7 +425,7 @@ export const global: globalType = {
                 () => 'Spreads water too fast. 1 extra Sea per Ocean.\nIt will also improve Oceans effect scaling.'
             ],
             cost: [],
-            firstCost: [10, 1e6, 1e10, 1e3, 1e4, 2e9, 5e20, 1e28, 2e48] as unknown as Overlimit[],
+            firstCost: [1e4, 1e6, 1e10, 1e3, 1e4, 2e9, 5e20, 1e28, 2e48] as unknown as Overlimit[],
             maxActive: 8
         }, { //Stage 3
             name: [
@@ -551,8 +551,8 @@ export const global: globalType = {
             ],
             cost: [],
             firstCost: [1600, 4800, 16000, 32000, 16000, 24000],
-            scaling: [400, 1200, 8000, 40000, 16000, 16000],
-            max: [5, 4, 8, 2, 4, 3],
+            scaling: [300, 1000, 6000, 30000, 12000, 12000],
+            max: [4, 6, 8, 2, 3, 4],
             maxActive: 6
         }, { //Stage 2
             name: [
@@ -581,8 +581,8 @@ export const global: globalType = {
             ],
             cost: [],
             firstCost: [10, 400, 1e4, 1e5, 1e14, 1e22, 1e80] as unknown as Overlimit[],
-            scaling: [1.366, 5, 1e2, 1e3, 1e3, 1e4, 1],
-            max: [8, 8, 4, 4, 2, 1, 1],
+            scaling: [1.25, 3, 1e2, 1e3, 1e3, 1e4, 1],
+            max: [10, 20, 10, 10, 2, 1, 1],
             maxActive: 6
         }, { //Stage 3
             name: [
@@ -613,7 +613,7 @@ export const global: globalType = {
             cost: [],
             firstCost: [1e-16, 1e-15, 1e-5, 1e2, 1e10, 1e11, 1e15, 1e14, 1e12] as unknown as Overlimit[],
             scaling: [11, 111, 22, 10, 100, 100, 10, 1e4, 1e3],
-            max: [9, 3, 8, 8, 2, 2, 6, 4, 4],
+            max: [15, 3, 8, 8, 1, 5, 3, 5, 5],
             maxActive: 9
         }, { //Stage 4
             name: [
@@ -637,8 +637,8 @@ export const global: globalType = {
             ],
             cost: [],
             firstCost: [1e3, 5e4, 1e8, 1e11, 1e28, 1e154] as unknown as Overlimit[],
-            scaling: [10, 200, 1e12, 1, 2e8, '1e386'],
-            max: [3, 2, 1, 1, 2, 1],
+            scaling: [5, 50, 1e12, 1e5, 2e8, '1e386'],
+            max: [3, 2, 2, 2, 2, 2],
             maxActive: 5
         }, { //Stage 5
             name: [
@@ -723,7 +723,7 @@ export const global: globalType = {
             cost: [],
             firstCost: [2000, 40000, 12000, 16000, 160000, 1.6e6],
             scaling: [0, 16000, 68000, 16000, 0, 1.6e6],
-            max: [1, 4, 2, 4, 1, 2],
+            max: [1, 2, 2, 2, 1, 2],
             maxActive: 0
         }, { //Stage 2
             name: [
@@ -760,8 +760,8 @@ export const global: globalType = {
             ],
             cost: [],
             firstCost: [1e18, 1e12, 1e26, 1e14, 1e60] as unknown as Overlimit[],
-            scaling: [1e4, 1e3, 1, 1e8, 1e8],
-            max: [1, 3, 1, 3, 3],
+            scaling: [1e4, 1e3, 1e13, 1e8, 1e8],
+            max: [1, 4, 1, 3, 3],
             maxActive: 3
         }, { //Stage 3
             name: [
@@ -786,7 +786,7 @@ export const global: globalType = {
             cost: [],
             firstCost: [1e-18, 1e-7, 1e26, 1e9, 1e-10, 1.98847e40] as unknown as Overlimit[],
             scaling: [10, 100, 1, 1e5, 1e12, 5.024e59],
-            max: [14, 6, 1, 5, 1, 2],
+            max: [14, 10, 1, 10, 1, 2],
             maxActive: 4
         }, { //Stage 4
             name: [
@@ -1015,7 +1015,7 @@ export const global: globalType = {
             () => `An oxidizing agent that will make Interstellar Stars cost scale even slower. (-${format(0.05)} less)`,
             () => "Highly toxic and reactive, +12 to the max level of 'Planetary system'.",
             () => `A noble 2x boost to the Solar mass gain${player.inflation.vacuum ? ' and delay to the Preons hardcap' : ''}.`,
-            () => "Through leaching will increase max level of 'Protoplanetary disk' by +1.",
+            () => "Through leaching will increase max level of 'Protoplanetary disk' by +9.",
             () => 'Stars are inside you, as well Neutron stars will improve themselves by log4 of their own amount.',
             () => 'Has a great affinity towards Oxygen and to decrease cost of Interstellar Stars by 100.',
             () => `Just another tetravalent metalloid, and so is another ${format(1.4)}x boost to Interstellar Stars${player.inflation.vacuum ? ' and Cosmic dust' : ''}.`,
@@ -1036,7 +1036,7 @@ export const global: globalType = {
             () => `Does not need to be prepared to increase Stage reset reward base with arithmetic progression of '[26] Iron' effect and a Step of ${format(0.01)}.`,
             () => `First of new Elements to come, increases max allowed ${player.challenges.active === 0 ? 'unsafe ' : ''}Merge resets by +1 for every new Element past '[29] Copper'.\n(Currently highest created Element in the current Stage reset is '${global.elementsInfo.name[player.collapse.highest]}', equals to +${Math.max(player.collapse.highest - 29, 0)} allowed ${player.challenges.active === 0 ? 'unsafe ' : ''}Merges)`,
             () => "Will melt in the palm of your hand to increase max level of 'Star system' by +1.",
-            () => `Too late to appear, but it will make Galaxies scale in cost slower by ${format(-0.01)} anyway.`,
+            () => `Too late to appear, but it will make Galaxies scale in cost slower by ${format(-0.05)} anyway.`,
             () => 'Toxic enough to make Red giants effect improve Red supergiants.',
             () => "Capable of sensing an +1 increase to the max level of 'Star system'.",
             () => "The only liquid nonmetal to increase the max level of 'Inner Black hole' by +1.",
@@ -1072,8 +1072,8 @@ export const global: globalType = {
                 () => `Obtain +${format(0.5)} bonus Discharge goals.`,
                 () => `Automatically Discharge upon reaching next Goal or spending Energy. (Needs to be enabled in Settings)${global.strangenessInfo[1].max[4] > 1 ? `\nSecond level will make Discharge goals to be based on true Energy and without needing to reset${player.inflation.vacuum ? '' : ', and will also prevent Energy to be spent when creating any Upgrade types'}.` : ''}`,
                 () => 'Make auto for all Microworld Structures permanent.',
-                () => `${player.verses[0].current >= 13 ? 'Total' : 'Unspent'} Strange quarks will boost Microworld by improving its Structures${global.strangenessInfo[1].max[6] > 1 ? ' at level 1 and by improving Tritium, reducing Discharge goals requirement at level 2' : ''}.\n(Formula: Strange quarks ^${format(player.inflation.vacuum ? 0.26 : 0.22)} | Effect: ${format(global.strangeInfo.stageBoost[1], { padding: true })})${player.strangeness[1][6] < 2 && global.strangenessInfo[1].max[6] > 1 ? '\n(Level 2 of this Strangeness will increase cost scaling for every other Strange boost)' : ''}`,
-                () => 'Increase Energy gain from creating Preons by +2.',
+                () => `${player.verses[0].current >= 13 ? 'Total' : 'Unspent'} Strange quarks will boost Microworld by improving its Structures${global.strangenessInfo[1].max[6] > 1 ? ' at level 1 and by improving Tritium, reducing Discharge goals requirement at level 2' : ''}.\n(Formula: Strange quarks ^${format(player.inflation.vacuum ? 0.26 : 0.2)} | Effect: ${format(global.strangeInfo.stageBoost[1], { padding: true })})${player.strangeness[1][6] < 2 && global.strangenessInfo[1].max[6] > 1 ? '\n(Level 2 of this Strangeness will increase cost scaling for every other Strange boost)' : ''}`,
+                () => 'Increase Energy gain from creating Preons by +5.',
                 () => { //[8]
                     const improved = player.challenges.supervoid[3] >= 5;
                     return `No Mass will be lost when creating Preons${improved ? '' : ', only works when Accretion Stage is unlocked'}.\nSecond level will disable auto Accretion Structures while Cosmic dust is hardcapped and don't have enough Mass for the highest Solar mass conversion${improved ? " or to increase current Rank, but only if Rank is below 'Protostar' and 'Automatic Rank' level is below 2" : ', only works if Interstellar Stage is unlocked'}.`;
@@ -1081,10 +1081,10 @@ export const global: globalType = {
                 () => `No Energy will be lost when creating any Upgrade types${player.challenges.supervoid[3] < 5 ? ', only works when Interstellar Stage is unlocked' : ''}.`
             ],
             cost: [],
-            firstCost: [1, 1, 1, 2, 12, 2, 24, 2, 12, 15600],
-            scaling: [2.46, 2, 6, 4, 400, 1, 2.5e13, 6, 10, 1e308],
+            firstCost: [1, 1, 1, 2, 12, 2, 24, 2, 12, 1500],
+            scaling: [2.46, 2, 6, 4, 400, 1, 2.5e13, 1.001, 10, 1e308],
             scalingType: [false, false, false, false, false, false, false],
-            max: [6, 4, 4, 2, 1, 1, 1, 2, 2, 1],
+            max: [6, 1, 4, 2, 1, 1, 1, 250, 2, 1],
             maxActive: 7
         }, { //Stage 2
             name: [
@@ -1106,7 +1106,7 @@ export const global: globalType = {
                 () => `Decrease amount of Drops required to get a Cloud by ${format(player.inflation.vacuum ? 2.5 : 2)}.`,
                 () => `Automatically Vaporize when reached enough boost from new Clouds. (Needs to be enabled in Settings)${global.strangenessInfo[2].max[4] > 1 ? `\nSecond level will unlock ${format(player.inflation.vacuum ? 2.5 : 100)}% passive gain of Clouds per second${player.inflation.vacuum && player.tree[1][5] >= 2 ? ' or will instead increase passive gain by 10 if its already unlocked' : ''}.${player.progress.main >= 19 ? ' (Not affected by global speed)' : ''}` : ''}`,
                 () => 'Make auto for all Submerged Structures permanent.',
-                () => `${player.verses[0].current >= 13 ? 'Total' : 'Unspent'} Strange quarks will boost Submerged by improving Puddles${global.strangenessInfo[2].max[6] > 1 ? ' at level 1 and by reducing Drops requirement for Clouds at level 2' : ''}.\n(Formula: Strange quarks ^${format(player.inflation.vacuum ? 0.22 : 0.18)} | Effect: ${format(global.strangeInfo.stageBoost[2], { padding: true })})${player.strangeness[2][6] < 2 && global.strangenessInfo[2].max[6] > 1 ? '\n(Level 2 of this Strangeness will increase cost scaling for every other Strange boost)' : ''}`,
+                () => `${player.verses[0].current >= 13 ? 'Total' : 'Unspent'} Strange quarks will boost Submerged by improving Puddles${global.strangenessInfo[2].max[6] > 1 ? ' at level 1 and by reducing Drops requirement for Clouds at level 2' : ''}.\n(Formula: Strange quarks ^${format(player.inflation.vacuum ? 0.2 : 0.1)} | Effect: ${format(global.strangeInfo.stageBoost[2], { padding: true })})${player.strangeness[2][6] < 2 && global.strangenessInfo[2].max[6] > 1 ? '\n(Level 2 of this Strangeness will increase cost scaling for every other Strange boost)' : ''}`,
                 () => `Submerged Structures that improve other Submerged Structures will do it ${format(player.tree[1][5] >= 3 ? 1.28 : 1.24)} times stronger.\n(Affected Structures are Ponds, Lakes, Seas and Oceans)`,
                 () => `Increase max level for 'Stronger surface tension' Stage Research by +3 at first level and 'Stronger surface stress' Stage Research by +1 at second level.\nFinal level will instead unlock an even better new Upgrade ‒ ${player.strangeness[2][8] >= 3 || player.progress.main >= 19 ? "'Tide'" : '(Unknown)'} that costs ${format(2e48)} Drops.`,
                 () => { //[9]
@@ -1155,7 +1155,7 @@ export const global: globalType = {
             ],
             cost: [],
             firstCost: [1, 2, 2, 24, 12, 4, 4, 24, 18000, 2.16e6],
-            scaling: [2, 3.4, 3, 1, 100, 1, 1.74, 2.5e13, 2.46, 1e7],
+            scaling: [2, 2, 3, 1, 100, 1, 1.74, 2.5e13, 2.46, 1e7],
             scalingType: [false, false, false, false, false, false, false, false],
             max: [8, 4, 3, 1, 1, 1, 3, 1, 6, 1],
             maxActive: 8
@@ -1196,7 +1196,7 @@ export const global: globalType = {
             ],
             cost: [],
             firstCost: [1, 2, 4, 2, 12, 6, 6, 24, 12000, 2.4e5],
-            scaling: [2, 3.4, 3, 4, 1900, 1, 1.74, 2.5e13, 2, 3],
+            scaling: [2, 2, 3, 4, 1900, 1, 1.74, 2.5e13, 2, 3],
             scalingType: [false, false, false, false, false, false, true, false, false, false],
             max: [8, 4, 3, 2, 1, 1, 1, 1, 8, 3],
             maxActive: 10
@@ -1217,12 +1217,12 @@ export const global: globalType = {
             effectText: [
                 () => `More matter for the Accretion (flavor text), first two Intergalactic Structures will be ${format(player.inflation.vacuum ? 1.4 : 1.6)} times stronger.`,
                 () => `With higher density, first two Intergalactic Upgrades will be even stronger. Effects will be increased by ${format(player.inflation.vacuum ? 1.6 : 1.8)}.`,
-                () => `Gain ${format(1.4)} times more Strange quarks from any Stage reset.`,
+                () => `Gain ${format(1.05)} times more Strange quarks from any Stage reset.`,
                 () => player.inflation.vacuum ? 'Unlock Intergalactic Stage and increase Strange quarks from Stage resets by +1.' : `Make Intergalactic Stage immune to Collapse reset${player.verses[0].current < 3 ? " and allow 'Upgrade automatization' to work within the Intergalactic Stage" : ''}.`,
                 () => 'Automatically Collapse if able to afford a new Galaxy and auto Galaxy is enabled.\n(Also unlocks permanent auto Galaxies and removes Solar mass limit for auto Collapse points)',
                 () => `Make auto for ${player.strangeness[5][4] >= 1 ? 'all' : 'the first two'} Intergalactic Structures permanent${player.strangeness[5][4] < 1 ? ' and prevent higher levels from resetting' : ''}.`,
                 () => `Automatically trigger Stage reset${player.inflation.vacuum ? ' and automatically exit Challenges if out of time' : ", doesn't work for the Interstellar Stage until second level"}. (Needs to be enabled in Settings)`,
-                () => `${player.verses[0].current >= 13 ? 'Total' : 'Unspent'} Strange quarks will boost Intergalactic by increasing Solar mass gain${global.strangenessInfo[5].max[7] > 1 ? ' at level 1 and by improving first two Structures at level 2' : ''}.\n(Formula: Strange quarks ^${format(0.06)} | Effect: ${format(global.strangeInfo.stageBoost[5], { padding: true })})${player.strangeness[5][7] < 2 && global.strangenessInfo[5].max[7] > 1 ? '\n(Level 2 of this Strangeness will increase cost scaling for every other Strange boost)' : ''}`,
+                () => `${player.verses[0].current >= 13 ? 'Total' : 'Unspent'} Strange quarks will boost Intergalactic by increasing Solar mass gain${global.strangenessInfo[5].max[7] > 1 ? ' at level 1 and by improving first two Structures at level 2' : ''}.\n(Formula: Strange quarks ^${format(0.07)} | Effect: ${format(global.strangeInfo.stageBoost[5], { padding: true })})${player.strangeness[5][7] < 2 && global.strangenessInfo[5].max[7] > 1 ? '\n(Level 2 of this Strangeness will increase cost scaling for every other Strange boost)' : ''}`,
                 () => player.inflation.vacuum ? 'Unlock another Strange Structure.\n(Click on that Structure to see its effects)' : 'Increase Strangelets gain base by +1 per Stage reset.',
                 () => `Automatically Merge Galaxies if can't get any more of them quickly${!player.inflation.vacuum ? ' or can change Vacuum state' : ''}. (Needs to be enabled in Settings)${global.strangenessInfo[5].max[9] > 1 ? '\nSecond level will auto claim Merge results without needing to reset.' : ''}`,
                 () => { //[10]
@@ -1249,9 +1249,9 @@ export const global: globalType = {
             ],
             cost: [],
             firstCost: [24, 36, 4, 24, 15600, 24, 480, 120, 6000, 6e6, 2e7],
-            scaling: [2, 2, 4, 1, 1e308, 1, 1, 5e12, 1e308, 1e12, 3],
+            scaling: [2, 2, 3, 1, 1e308, 1, 1, 5e12, 1e308, 1e12, 3],
             scalingType: [false, false, true, false, false, false, true, false, false, false],
-            max: [8, 8, 2, 1, 1, 1, 1, 1, 1, 1, 3],
+            max: [8, 8, 4, 1, 1, 1, 1, 1, 1, 1, 3],
             maxActive: 8
         }, { //Stage 6
             name: [
@@ -1305,8 +1305,8 @@ export const global: globalType = {
         ],
         cost: [],
         firstCost: [0, 1, 1, 2, 4, 1, 10, 9],
-        scaling: [2, 0.75, 0.5, 2, 0, 1, 1, 1.5],
-        max: [2, 6, 8, 4, 1, 4, 6, 0]
+        scaling: [0.1, 0.1, 0.1, 0.1, 0, 0.1, 1, 1.5],
+        max: [2, 15, 15, 25, 1, 5, 6, 0]
     }, { //Cosmon
         name: [
             'More global speed',
@@ -1596,7 +1596,7 @@ export const global: globalType = {
             ['Work in progress', 'Work in progress', 'Work in progress', 'Work in progress']
         ]],
         resetType: 'stage',
-        time: 3600,
+        time: 86400,
         color: 'darkviolet'
     }, { //Challenge [1]
         name: 'Vacuum stability',
