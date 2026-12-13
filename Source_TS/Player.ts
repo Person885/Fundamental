@@ -716,7 +716,7 @@ export const global: globalType = {
                 },
                 () => { //[4]
                     const base = calculateEffects.S1Extra4();
-                    return `Discharge goals will be able to boost Interstellar Stars. Their strength is based on Energy and Discharge base.\nCurrent base is ${format(base, { padding: true })}, total boost is ${format(base ** global.dischargeInfo.total, { padding: true })}.`;
+                    return `Discharge goals will be able to boost Interstellar Stars. Their strength is based on Energy and Discharge base.\nCurrent base is ${format(base, { padding: true })}, total boost is ${format(Math.min(base ** global.dischargeInfo.total, 1e275), { padding: true })}.`;
                 },
                 () => `Improve 'Impulse' base strength even more.\n(This will increase total boost by ${format((calculateEffects.S1Extra4(player.researchesExtra[1][5] + 1) / calculateEffects.S1Extra4()) ** global.dischargeInfo.total, { padding: true })})`
             ],
