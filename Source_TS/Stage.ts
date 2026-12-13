@@ -886,6 +886,7 @@ export const assignBuildingsProduction = {
             if (player.upgrades[5][1] === 1) { multiplier2 *= calculateEffects.S5Upgrade1(); }
             if (player.upgrades[5][5] === 1) { multiplier2 *= 1000 * moreStars; }
             if (vacuum && player.upgrades[3][13] === 1) { multiplier2 *= calculateEffects.S3Upgrade13(); }
+            if (multiplier2 > 1e275) { multiplier2 = 1e275 }
             global.buildingsInfo.producing[5][2].setValue(multiplier2).allMultiply(player.buildings[5][2].current, production, calculateEffects.S5Research2_3(player.researches[5][2]) ** player.buildings[5][2].true).max(min);
         } else { global.buildingsInfo.producing[5][2].setValue(1); }
 
@@ -898,6 +899,7 @@ export const assignBuildingsProduction = {
                 multiplier1 *= effectsCache.S2Upgrade4;
             } else if (player.researchesExtra[2][4] === 2) { multiplier1 *= effectsCache.S2Upgrade4 ** 0.5; }
         }
+        if (multiplier1 > 1e275) { multiplier1 = 1e275 }
         global.buildingsInfo.producing[5][1].setValue(multiplier1).allMultiply(player.buildings[5][1].current, production, calculateEffects.S5Research2_3(player.researches[5][3]) ** player.buildings[5][1].true);
     },
     stage6Cache: () => {
