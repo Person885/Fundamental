@@ -576,6 +576,7 @@ export const assignBuildingsProduction = {
             if (player.tree[0][4] >= 1) { multiplier *= global.milestonesInfo[1].reward[0]; }
             if (player.challenges.active === 0) { multiplier /= 4; }
         }
+        if (multiplier>=1e275) { multiplier = 1e275 }
         effectsCache.microworld = multiplier;
     },
     /** Preons, true vacuum only */
