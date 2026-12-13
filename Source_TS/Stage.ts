@@ -1205,8 +1205,7 @@ export const buyBuilding = (index: number, stageIndex: number, howMany = player.
         }
     } else /*if (stageIndex === 5 && index === 3)*/ {
         global.mergeInfo.galaxies += afford;
-        const universes = player.verses[0].current;
-        if ( universes < 34 ) { reset('galaxy', player.inflation.vacuum ? (player.tree[1][5] >= 4 ? [1, 3, 4, 5] : [1, 2, 3, 4, 5]) : [4, 5]); }
+        reset('galaxy', player.inflation.vacuum ? (player.tree[1][5] >= 4 ? [1, 3, 4, 5] : [1, 2, 3, 4, 5]) : [4, 5]);
         global.mergeInfo.score = calculateEffects.mergeScore();
         assignMaxLevel(0, 4, 'researches');
         assignMaxLevel(1, 4, 'researches');
