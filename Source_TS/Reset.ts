@@ -9,6 +9,8 @@ export const reset = (type: 'discharge' | 'vaporization' | 'rank' | 'collapse' |
     const { energyStage, energyType } = dischargeInfo;
 
     if (type === 'galaxy') {
+        const universes = player.verses[0].current;
+        if (universes>=34) { return; }
         const elements = player.elements;
 
         for (let i = 1; i < global.elementsInfo.cost.length; i++) {
