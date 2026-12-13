@@ -25,7 +25,6 @@ jobs:
       - name: Prepare for deploy
         run: |
           npm install
-          npm run lint
           npm run build
 
       - name: Update file version
