@@ -1209,6 +1209,18 @@ export const buyBuilding = (index: number, stageIndex: number, howMany = player.
             if (globalSave.SRSettings[0]) { getId('SRMain').textContent = `Made ${format(afford)} '${global.buildingsInfo.name[stageIndex][index]}'`; }
         }
     } else /*if (stageIndex === 5 && index === 3)*/ {
+        if (player.verses[0].true >= 55) {
+            let increase = 1.11
+            let firstCost = 100000
+            if (player.elements[32] >= 1) { increase -= 0.05; }
+            if (player.challenges.active === 0) {
+                increase += 0.05;
+            } else if (player.challenges.active === 1) {
+                increase += 0.01;
+            }
+            if (player.upgrades[6][1] === 1) { firstCost /= global.mergeInfo.score / 1e4 + 1; }
+            afford = Math.log(player.collapse.mass/firstCost)/Math.log(increase)
+        }
         global.mergeInfo.galaxies += afford;
         reset('galaxy', player.inflation.vacuum ? (player.tree[1][5] >= 4 ? [1, 3, 4, 5] : [1, 2, 3, 4, 5]) : [4, 5]);
         global.mergeInfo.score = calculateEffects.mergeScore();
