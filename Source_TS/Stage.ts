@@ -1220,6 +1220,8 @@ export const buyBuilding = (index: number, stageIndex: number, howMany = player.
             }
             if (player.upgrades[6][1] === 1) { firstCost /= global.mergeInfo.score / 1e4 + 1; }
             afford = Math.max(1,(Math.log(Math.max(currency,1)/firstCost)/Math.log(increase))-player.buildings[5][3])
+            console.log(increase)
+            console.log(firstCost)
         }
         global.mergeInfo.galaxies += afford;
         building.true += afford;
