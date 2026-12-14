@@ -1169,11 +1169,11 @@ export const buyBuilding = (index: number, stageIndex: number, howMany = player.
             return;
         }
     }
-    building.true += afford;
+    if (!(stageIndex==5&&index==3)) {building.true += afford;
     building.current.plus(afford);
     building.total.plus(afford);
     building.trueTotal.plus(afford);
-
+                                    }
     if (typeof currency === 'object') {
         if (!free) {
             currency.minus(total);
@@ -1219,9 +1219,13 @@ export const buyBuilding = (index: number, stageIndex: number, howMany = player.
                 increase += 0.01;
             }
             if (player.upgrades[6][1] === 1) { firstCost /= global.mergeInfo.score / 1e4 + 1; }
-            afford = Math.log(player.collapse.mass/firstCost)/Math.log(increase)
+            afford = Math.log(player.collapse.mass/firstCost)/Math.log(increase)-player.buildings[5][3]
         }
         global.mergeInfo.galaxies += afford;
+        building.true += afford;
+        building.current.plus(afford);
+        building.total.plus(afford);
+        building.trueTotal.plus(afford);
         reset('galaxy', player.inflation.vacuum ? (player.tree[1][5] >= 4 ? [1, 3, 4, 5] : [1, 2, 3, 4, 5]) : [4, 5]);
         global.mergeInfo.score = calculateEffects.mergeScore();
         assignMaxLevel(0, 4, 'researches');
