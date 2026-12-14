@@ -770,6 +770,7 @@ export const assignBuildingsProduction = {
         let multiplier = 0.4 * player.buildings[3][3].current.toNumber() * global.buildingsInfo.producing[3][4] * effectsCache.S3Strange1;
         if (player.researchesExtra[3][2] >= 1) { multiplier *= 2; }
         if (player.upgrades[3][7] === 1) { multiplier *= 1.02 ** player.buildings[3][3].true; }
+        if (multiplier>1e300) { multiplier = 1e300 }
         return (global.buildingsInfo.producing[3][3] = multiplier);
     },
     /** Have to be after auto Upgrades */
@@ -811,6 +812,7 @@ export const assignBuildingsProduction = {
             multiplierList.push(global.buildingsInfo.producing[5][2]);
             multiplier /= 2 ** level;
         }
+        if (multiplier>1e300) { multiplier = 1e300 }
         return global.buildingsInfo.producing[4][1].setValue(multiplier).allMultiply(...multiplierList);
     },
     /** Main sequence */
@@ -822,6 +824,7 @@ export const assignBuildingsProduction = {
             multiplierList.push(global.buildingsInfo.producing[5][2]);
             multiplier /= 2 ** level;
         }
+        if (multiplier>1e300) { multiplier = 1e300 }
         return global.buildingsInfo.producing[4][2].setValue(multiplier).allMultiply(...multiplierList);
     },
     /** Red supergiants */
@@ -834,6 +837,7 @@ export const assignBuildingsProduction = {
             multiplier /= 2 ** level;
         }
         if (player.elements[33] >= 1) { multiplier *= effectsCache.star[0]; }
+        if (multiplier>1e300) { multiplier = 1e300 }
         return global.buildingsInfo.producing[4][3].setValue(multiplier).allMultiply(...multiplierList);
     },
     /** Blue hypergiants */
@@ -845,6 +849,7 @@ export const assignBuildingsProduction = {
             multiplierList.push(global.buildingsInfo.producing[5][2]);
             multiplier /= 2 ** level;
         }
+        if (multiplier>1e300) { multiplier = 1e300 }
         return global.buildingsInfo.producing[4][4].setValue(multiplier).allMultiply(...multiplierList);
     },
     /** Quasi-stars */
