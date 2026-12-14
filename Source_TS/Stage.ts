@@ -678,6 +678,7 @@ export const assignBuildingsProduction = {
         multiplier *= (vacuum ? 2 : 8e-4) * ((player.challenges.active === 0 && player.toggles.supervoid ? 2 : 3) ** global.vaporizationInfo.S2Research0) * ((vacuum && player.tree[1][5] >= 3 ? 2.2 : 2) ** player.strangeness[2][0]);
         if (player.upgrades[2][0] === 1) { multiplier *= (vacuum ? 1.02 : 1.04) ** structure.true; }
         if (vacuum && multiplier < 1) { multiplier = 1; }
+        if (multiplier > 1e300) { multiplier = 1e300 }
         return (global.buildingsInfo.producing[2][1] = multiplier);
     },
     /** Puddles, visuals only assigns Structures past Puddles and has no return value */
@@ -706,6 +707,7 @@ export const assignBuildingsProduction = {
             if (player.strangeness[5][10] >= 2) { multiplier *= global.mergeInfo.galaxies + 1; }
         }
         if (player.strangeness[2][6] >= 1) { multiplier *= global.strangeInfo.stageBoost[2]; }
+        if (multiplier > 1e300) { multiplier = 1e300; }
         return (producings[2] = multiplier);
     },
     /** Have to be after auto Upgrades */
@@ -791,7 +793,7 @@ export const assignBuildingsProduction = {
             if (player.challenges.active === 0) { multiplier /= 8000; }
         }
         if (player.strangeness[4][7] >= 1) { multiplier *= global.strangeInfo.stageBoost[4]; }
-        effectsCache.interstellar = multiplier;
+        if (multiplier>1e300) { multiplier=1e300 }        effectsCache.interstellar = multiplier;
     },
     /** Reset being false will set all levels to 0, true will recalculate them afterwards */
     S4Levels: (reset = null as boolean | null) => {
