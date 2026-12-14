@@ -630,6 +630,7 @@ export const assignBuildingsProduction = {
         if (player.upgrades[1][9] === 1) { multiplier *= calculateEffects.S1Upgrade9(); }
         if (player.inflation.vacuum) { multiplier *= assignBuildingsProduction.S2Build1(); }
         if (player.strangeness[1][6] >= 2) { multiplier *= global.strangeInfo.stageBoost[1]; }
+        if (multiplier > 1e300) { multiplier = 1e300; }
         return (effectsCache.tritium = multiplier);
     },
     /** Reset being false will set all levels to 0, true will recalculate them afterwards */
@@ -793,7 +794,7 @@ export const assignBuildingsProduction = {
             if (player.challenges.active === 0) { multiplier /= 8000; }
         }
         if (player.strangeness[4][7] >= 1) { multiplier *= global.strangeInfo.stageBoost[4]; }
-        if (multiplier>1e300) { multiplier=1e300 }        effectsCache.interstellar = multiplier;
+        if (multiplier>1e275) { multiplier=1e275 }        effectsCache.interstellar = multiplier;
     },
     /** Reset being false will set all levels to 0, true will recalculate them afterwards */
     S4Levels: (reset = null as boolean | null) => {
