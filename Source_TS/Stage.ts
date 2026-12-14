@@ -591,7 +591,7 @@ export const assignBuildingsProduction = {
             multiplierList = preonsExcess.power(0.11).plus(structure.true);
         } else { multiplierList = structure.current; }
         if (player.upgrades[1][7] === 1) { multiplier *= calculateEffects.S1Upgrade7(true) ** Math.min(structure.true, 1001); }
-
+        if (multiplier >= 1e300) { multiplier = 1e300; }
         if (noHardcap) { return new Overlimit(multiplier).multiply(multiplierList); }
         return global.buildingsInfo.producing[1][1].setValue(multiplier).multiply(multiplierList).min(calculateEffects.preonsHardcap(laterPreons));
     },
