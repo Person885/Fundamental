@@ -368,7 +368,7 @@ export const calculateEffects: calculateEffectsType = {
         const multiplier = new Overlimit(calculateEffects.S4Research1()).power(global.collapseInfo.trueStars);
         if (player.elements[24] >= 1) { multiplier.multiply(calculateEffects.element24()); }
         if (player.inflation.vacuum) {
-            if (player.researchesExtra[1][4] >= 1) { multiplier.multiply(calculateEffects.S1Extra4() ** global.dischargeInfo.total); }
+            if (player.researchesExtra[1][4] >= 1) { multiplier.multiply(new Overlimit(calculateEffects.S1Extra4()).power(global.dischargeInfo.total)); }
         }
         return multiplier;
     },
