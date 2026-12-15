@@ -879,7 +879,8 @@ export const assignBuildingsProduction = {
         production.setValue(base).power(player.buildings[5][3].true);
         if (global.mergeInfo.galaxies > 0) {
             let multiplier3 = (global.mergeInfo.galaxies + 1) / (player.buildings[5][3].true + 1);
-            if (vacuum) { const groupMult = calculateEffects.reward[0](); }
+            let groupMult
+            if (vacuum) { groupMult = calculateEffects.reward[0](); }
             if (player.upgrades[5][6] === 1) { multiplier3 *= 100 * moreStars; }
             if (multiplier3 > 1e275) { multiplier3 = 1e275; }
             production.multiply(multiplier3);
