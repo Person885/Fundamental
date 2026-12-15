@@ -423,7 +423,7 @@ export const calculateEffects: calculateEffectsType = {
                     groups = Math.floor((global.mergeInfo.galaxies + player.buildings[5][3].true) / calculateEffects.groupsCost());
                 } else { groups += player.strangeness[5][9] >= 2 ? player.merge.claimed[0] : global.mergeInfo.checkReward[0]; }
             }
-            return ((groups + 1) * calculateEffects.S5Extra2(global.mergeInfo.S5Extra2, groups)) ** clusterEffect;
+            return (new Overlimit((groups + 1) * calculateEffects.S5Extra2(global.mergeInfo.S5Extra2, groups)).power(clusterEffect));
         }, (post = false) => {
             let clusters = player.merge.rewards[1];
             if (post) {
@@ -445,7 +445,7 @@ export const calculateEffects: calculateEffectsType = {
         const allGalaxies = player.buildings[5][3].true * (player.strangeness[5][9] >= 2 ? safe : safe - 1) + mergeInfo.galaxies;
         return (player.strangeness[5][9] >= 2 ? allGalaxies : allGalaxies + player.buildings[5][3].true) + //Galaxies
             Math.floor(player.researchesExtra[5][1] >= 2 ? allGalaxies / calculateEffects.groupsCost() : (mergeInfo.checkReward[0] + merge.claimed[0]) * safe + merge.rewards[0]) * 2 + //Groups
-            Math.floor(player.researchesExtra[5][4] >= 2 ? allGalaxies / 100 : (mergeInfo.checkReward[1] + merge.claimed[1]) * safe + merge.rewards[1]) * 4; //Clusters
+            Math.floor(player.researchesExtra[5][4] >= 2 ? allGalaxies / 27 : (mergeInfo.checkReward[1] + merge.claimed[1]) * safe + merge.rewards[1]) * 4; //Clusters
     },
     S5Upgrade0: () => 3 * ((player.inflation.vacuum ? 1.6 : 1.8) ** player.strangeness[5][1]),
     S5Upgrade1: () => 2 * ((player.inflation.vacuum ? 1.6 : 1.8) ** player.strangeness[5][1]),
@@ -879,10 +879,11 @@ export const assignBuildingsProduction = {
         production.setValue(base).power(player.buildings[5][3].true);
         if (global.mergeInfo.galaxies > 0) {
             let multiplier3 = (global.mergeInfo.galaxies + 1) / (player.buildings[5][3].true + 1);
-            if (vacuum) { multiplier3 *= calculateEffects.reward[0](); }
+            if (vacuum) { groupMult = calculateEffects.reward[0](); }
             if (player.upgrades[5][6] === 1) { multiplier3 *= 100 * moreStars; }
             if (multiplier3 > 1e275) { multiplier3 = 1e275; }
             production.multiply(multiplier3);
+            production.multiply(groupMult)
         }
         let globalMult = (vacuum ? 1.4 : 1.6) ** player.strangeness[5][0];
         if (player.strangeness[5][7] >= 2) { globalMult *= global.strangeInfo.stageBoost[5]; }
@@ -1060,7 +1061,7 @@ export const assignResetInformation = {
             researchesExtra[1] >= 1 ? Math.floor(player.buildings[5][3].true / requirement) - player.merge.claimed[0] : 0;
         rewardCheck[1] = researchesExtra[4] >= 2 ?
             Math.floor(global.mergeInfo.galaxies / 27) - player.merge.rewards[1] :
-            researchesExtra[4] >= 1 ? Math.floor(player.buildings[5][3].true / 100) - player.merge.claimed[1] : 0;
+            researchesExtra[4] >= 1 ? Math.floor(player.buildings[5][3].true / 27) - player.merge.claimed[1] : 0;
     },
     newFluid: (): number => {
         const effective = player.darkness.fluid + 1;
