@@ -832,7 +832,7 @@ export const global: globalType = {
             cost: [], //False Vacuum uses separate Array
             firstCost: [1e80, 1e270, '1e360', '1e390', '1e540', '1e9600'] as unknown as Overlimit[],
             scaling: [1, 1e120, 1e30, 1e90, '1e8460', '1e9000'],
-            max: [1, 1, 1, 1, 1, 3],
+            max: [1, 1, 1, 1, 1, 4],
             maxActive: 6
         }, { //Stage 6
             name: [
