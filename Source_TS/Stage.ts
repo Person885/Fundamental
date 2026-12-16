@@ -920,9 +920,10 @@ export const assignBuildingsProduction = {
     verse0: (): number => {
         const first = (player.challenges.active === 0 ? 2 : 6) + player.researchesExtra[6][0];
         let multiplier = global.versesInfo.true <= 0 ? 0 : global.versesInfo.true ** (global.versesInfo.true / 4);
-        multiplier = Math.max(multiplier * (player.verses[0].current + 1) / (global.versesInfo.true + 1), multiplier + (player.verses[0].current - global.versesInfo.true) / 2) * effectsCache.fluid * (3 ** Math.min(player.researches[6][0], first)) * (calculateEffects.darkSoftcap(true) ** (player.researchesExtra[6][3] / 40)) * (1.4 ** player.tree[2][0]);
-        if (player.researches[6][0] > first) { multiplier *= 2 ** (player.researches[6][0] - first); }
-        if (player.inflation.vacuum && player.strangeness[6][3] >= 1) { multiplier *= global.mergeInfo.score / 1000 + 1; }
+        let tempMult = multiplier
+        multiplier.setValue(multiplier.multiply((player.verses[0].current + 1) / (global.versesInfo.true + 1)).max(tempMult.plus(player.verses[0].current - global.versesInfo.true).multiply(1/2)).multiply(effectsCache.fluid * (3 ** Math.min(player.researches[6][0], first)) * (calculateEffects.darkSoftcap(true) ** (player.researchesExtra[6][3] / 40)) * (1.4 ** player.tree[2][0]));
+        if (player.researches[6][0] > first) { multiplier.multiply(2 ** (player.researches[6][0] - first)); }
+        if (player.inflation.vacuum && player.strangeness[6][3] >= 1) { multiplier.multiply(global.mergeInfo.score / 1000 + 1); }
         return multiplier;
     },
     verse1: (): number => {
