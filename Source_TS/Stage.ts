@@ -2576,6 +2576,7 @@ export const stageResetCheck = (stageIndex: number, peak = false, quarks = null 
         if (player.elements[26] < 1) { return false; }
         if (quarks !== null) {
             if (player.challenges.active !== 1) { gainStrange(0, quarks); }
+            if (player.verses[0].current >= 55) { gainStrange(1, quarks); }
 
             if (!player.toggles.auto[0] || player.strangeness[5][6] < (player.inflation.vacuum ? 1 : 2) || player.challenges.active !== null ||
                 (player.toggles.normal[4] && player.toggles.auto[9] && player.upgrades[5][3] === 1 && player.strangeness[5][9] >= 1 && player.merge.input[0] <= 0 && (player.inflation.vacuum || (player.tree[1][9] >= 1 && player.tree[0][4] >= 1)) && player.merge.resets < calculateEffects.mergeMaxResets())) { return false; }
