@@ -1391,10 +1391,10 @@ const gainBuildings = (get: number, stageIndex: number, time: number) => {
         const current = player.buildings[6][0].current;
         const softcap = calculateEffects.darkSoftcap();
         if (current.moreThan(softcap)) {
-            add.setValue(new Overlimit(add).multiply(24).plus(softcap).multiply(softcap).plus(new Overlimit(current).multiply(2).plus(softcap).multiply(8).multiply(current)).power(0.5).subtract(softcap).divide(4).minus(current));
+            add.setValue(new Overlimit(add).multiply(24).plus(softcap).multiply(softcap).plus(new Overlimit(current).multiply(2).plus(softcap).multiply(8).multiply(current)).power(0.5).minus(softcap).divide(4).minus(current));
         } else {
             let trueValue = current.plus(add);
-            if (trueValue.moreThan(softcap)) { add.setValue(new Overlimit(trueValue).multiply(24).plus(softcap).multiply(softcap).power(0.5).subtract(softcap).divide(4).minus(current)); }
+            if (trueValue.moreThan(softcap)) { add.setValue(new Overlimit(trueValue).multiply(24).plus(softcap).multiply(softcap).power(0.5).minus(softcap).divide(4).minus(current)); }
         }
     } else {
         add.multiply(assignBuildingsProduction[`S${stageIndex}Build${get + 1}` as 'S2Build1']());
