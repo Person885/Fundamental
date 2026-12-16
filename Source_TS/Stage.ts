@@ -1391,7 +1391,7 @@ const gainBuildings = (get: number, stageIndex: number, time: number) => {
         const current = player.buildings[6][0].current;
         const softcap = calculateEffects.darkSoftcap();
         if (current.moreThan(softcap)) {
-            add.setValue(add.multiply(24).plus(softcap).multiply(softcap).plus(current.multiply(2).plus(softcap).multiply(8).multiply(current)).divide(4).minus(current));
+            add.setValue(add.multiply(24).plus(softcap).multiply(softcap).plus(current.multiply(2).plus(softcap).multiply(8).multiply(current)).power(0.5).subtract(softcap).divide(4).minus(current));
         } else {
             const trueValue = current.plus(add);
             if (trueValue.moreThan(softcap)) { add.setValue(trueValue.multiply(24).plus(softcap).multiply(softcap).power(0.5).subtract(softcap).divide(4).minus(current)); }
