@@ -358,8 +358,8 @@ export const numbersUpdate = (ignoreOffline = false) => {
                         trueID.dataset.title = title;
 
                         const softcap = calculateEffects.darkSoftcap();
-                        const resource = buildings[0].current.toNumber();
-                        if (resource >= softcap) { production = ((softcap * (softcap + 24 * production) + 8 * resource * (2 * resource + softcap)) ** 0.5 - softcap) / 4 - resource; }
+                        const resource = buildings[0].current;
+                        if (resource >= softcap) { production = new Overlimit(production).multiply(24).plus(softcap).multiply(softcap).plus(new Overlimit(resource).multiply(2).plus(softcap).multiply(8).multiply(resource)).power(0.5).minus(softcap).divide(4).minus(resource); }
                     } else { //i === 1
                         const softcap = Math.max(production * 600, 1);
                         const resource = player.cosmon[2].current;
