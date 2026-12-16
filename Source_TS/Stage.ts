@@ -924,7 +924,6 @@ export const assignBuildingsProduction = {
         multiplier.setValue(multiplier.multiply((player.verses[0].current + 1) / (global.versesInfo.true + 1)).max(tempMult.plus(player.verses[0].current - global.versesInfo.true).multiply(1/2)).multiply(effectsCache.fluid * (3 ** Math.min(player.researches[6][0], first)) * (calculateEffects.darkSoftcap(true) ** (player.researchesExtra[6][3] / 40)) * (1.4 ** player.tree[2][0])));
         if (player.researches[6][0] > first) { multiplier.multiply(2 ** (player.researches[6][0] - first)); }
         if (player.inflation.vacuum && player.strangeness[6][3] >= 1) { multiplier.multiply(global.mergeInfo.score / 1000 + 1); }
-        console.log(multiplier+"1")
         return multiplier;
     },
     verse1: (): number => {
@@ -1381,7 +1380,6 @@ const gainBuildings = (get: number, stageIndex: number, time: number) => {
         stageGet = 4;
         get++;
     } else if (stageIndex === 6) {
-        console.log(add+"2")
         assignBuildingsProduction.S6Build1(); //Sets hardcap delay
         add.multiply(assignBuildingsProduction.verse0());
 
@@ -1391,14 +1389,11 @@ const gainBuildings = (get: number, stageIndex: number, time: number) => {
         const postSoftcap = (((1 - step / 2) ** 2 + 2 * step * (preSoftcap + add) / softcap) ** 0.5 + step / 2 - 1) / step * softcap;*/
         const current = player.buildings[6][0].current;
         const softcap = calculateEffects.darkSoftcap();
-        console.log(add+"3")
         if (current.moreThan(softcap)) {
             add.setValue(new Overlimit(add).multiply(24).plus(softcap).multiply(softcap).plus(new Overlimit(current).multiply(2).plus(softcap).multiply(8).multiply(current)).power(0.5).minus(softcap).divide(4).minus(current));
-            console.log(add+"4")
         } else {
-            let trueValue = current.plus(add);
+            let trueValue = new Overlimit(current).plus(add);
             if (trueValue.moreThan(softcap)) { add.setValue(new Overlimit(trueValue).multiply(24).plus(softcap).multiply(softcap).power(0.5).minus(softcap).divide(4).minus(current)); }
-            console.log(add+"5")
         }
     } else {
         add.multiply(assignBuildingsProduction[`S${stageIndex}Build${get + 1}` as 'S2Build1']());
