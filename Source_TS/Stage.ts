@@ -1381,6 +1381,7 @@ const gainBuildings = (get: number, stageIndex: number, time: number) => {
         stageGet = 4;
         get++;
     } else if (stageIndex === 6) {
+        console.log(add)
         assignBuildingsProduction.S6Build1(); //Sets hardcap delay
         add.multiply(assignBuildingsProduction.verse0());
 
