@@ -884,7 +884,7 @@ export const assignBuildingsProduction = {
             if (player.upgrades[5][6] === 1) { multiplier3 *= 100 * moreStars; }
             if (multiplier3 > 1e275) { multiplier3 = 1e275; }
             production.multiply(multiplier3);
-            production.multiply(groupMult)
+            if (vacuum) { production.multiply(groupMult); }
         }
         let globalMult = (vacuum ? 1.4 : 1.6) ** player.strangeness[5][0];
         if (player.strangeness[5][7] >= 2) { globalMult *= global.strangeInfo.stageBoost[5]; }
