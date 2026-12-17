@@ -1221,7 +1221,7 @@ export const buyBuilding = (index: number, stageIndex: number, howMany = player.
         }
     } else /*if (stageIndex === 5 && index === 3)*/ {
         if (player.verses[0].current >= 55) {
-            let increase = 1.11
+            let increase = 1.1
             let firstCost = 100000
             if (player.elements[32] >= 1) { increase -= 0.05; }
             if (player.challenges.active === 0) {
