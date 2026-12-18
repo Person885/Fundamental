@@ -1729,7 +1729,7 @@ export const buyStrangeness = (upgrade: number, stageIndex: number, type: 'stran
 
         if (strangeness[upgrade] >= pointer.max[upgrade] || player.strange[costIndex].current < pointer.cost[upgrade]) { return false; }
         strangeness[upgrade]++;
-        player.strange[costIndex].current -= pointer.cost[upgrade];
+        player.strange[costIndex].current.minus(pointer.cost[upgrade]);
 
         /* Special cases */
         if (stageIndex === 1) {
