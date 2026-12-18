@@ -513,21 +513,21 @@ export const calculateEffects: calculateEffectsType = {
     strangeGain: (interstellar, quarks = true) => {
         const vacuum = player.inflation.vacuum;
         let base = vacuum ?
-            (!quarks ? 0 : player.strangeness[5][3] >= 1 ? 5 : 4) :
-            (player.milestones[1][0] >= 6 ? 2 : 1);
-        if (interstellar) { base = (base + effectsCache.element26) * effectsCache.strangeMiltipliers; }
+            (!quarks ? new Overlimit(0) : player.strangeness[5][3] >= 1 ? new Overlimit(5) : new Overlimit(4)) :
+            (player.milestones[1][0] >= 6 ? new Overlimit(2) : new Overlimit(1));
+        if (interstellar) { base = (base.clone().plus(effectsCache.element26).multiply(effectsCache.strangeMiltipliers); }
         if (quarks) {
-            base *= (1.05 ** player.strangeness[5][2]) * (calculateEffects.T0Inflation2() ** player.tree[0][2]) * (1.2 ** player.tree[1][1]);
+            base.multiply(1.05 ** player.strangeness[5][2]).multiply(calculateEffects.T0Inflation2() ** player.tree[0][2]) * (1.2 ** player.tree[1][1]);
             if (player.challenges.active === 1) {
                 const completions = player.challenges.stability;
-                base /= 2 ** Math.max(player.stage.resets + completions - 8, 0) * 2 ** completions;
-                if (!interstellar) { base /= 2 ** completions * 4; }
+                base.divide(2 ** Math.max(player.stage.resets + completions - 8, 0) * 2 ** completions);
+                if (!interstellar) { base.divide(2 ** completions * 4); }
             }
         } else {
-            if (!vacuum && player.strangeness[6][4] >= 1) { base += player.stage.resets; }
-            base *= (1.4 ** player.strangeness[6][1]) * (calculateEffects.T0Inflation2() ** player.tree[0][6]) * (1.6 ** player.tree[1][2]);
+            if (!vacuum && player.strangeness[6][4] >= 1) { base.plus(player.stage.resets); }
+            base.multiply((1.4 ** player.strangeness[6][1]) * (calculateEffects.T0Inflation2() ** player.tree[0][6]) * (1.6 ** player.tree[1][2]));
         }
-        return base * global.strangeInfo.strangeletsInfo[1] * effectsCache.T0Inflation3;
+        return base.clone().multiply(global.strangeInfo.strangeletsInfo[1] * effectsCache.T0Inflation3);
     },
     cosmonGain: (bigRip = player.inflation.vacuum && player.darkness.energy >= 1000) => {
         let base = bigRip ? player.verses[0].current : global.versesInfo.true;
@@ -935,21 +935,21 @@ export const assignBuildingsProduction = {
     strange0: (iron = player.elements[26] >= 1) => {
         const vacuum = player.inflation.vacuum;
         const stageBoost = global.strangeInfo.stageBoost;
-        const strangeQuarks = player.strange[0][player.verses[0].current >= 13 ? 'total' : 'current'] + 1;
+        const strangeQuarks = new Overlimit(player.strange[0][player.verses[0].current >= 13 ? 'total' : 'current']).plus(1);
 
-        stageBoost[1] = strangeQuarks ** (vacuum ? 0.26 : 0.22);
-        stageBoost[2] = strangeQuarks ** (vacuum ? 0.2 : 0.1);
-        stageBoost[3] = strangeQuarks ** (vacuum ? 0.68 : 0.76);
-        stageBoost[4] = strangeQuarks ** (iron ? 0.32 : 0.16);
-        stageBoost[5] = strangeQuarks ** 0.07;
+        stageBoost[1] = new Overlimit(strangeQuarks).power(vacuum ? 0.26 : 0.22);
+        stageBoost[2] = new Overlimit(strangeQuarks).power(vacuum ? 0.2 : 0.1);
+        stageBoost[3] = new Overlimit(strangeQuarks).power(vacuum ? 0.68 : 0.76);
+        stageBoost[4] = new Overlimit(strangeQuarks).power(iron ? 0.32 : 0.16);
+        stageBoost[5] = new Overlimit(strangeQuarks).power(0.07);
     },
     /** Strangelets */
     strange1: () => {
         const information = global.strangeInfo.strangeletsInfo;
         const strangelets = player.strange[1].current;
 
-        information[0] = (Math.log2(strangelets + 2) - 1) / 100;
-        information[1] = strangelets ** 0.5 / 80 + 1;
+        information[0] = (strangelets.clone().plus(2).log(2).minus(1).divide(100);
+        information[1] = strangelets.clone().power(0.5).divide(80).plus(1)
     }
 };
 
@@ -1102,8 +1102,8 @@ export const assignResetInformation = {
         effectsCache.strangeMiltipliers = multiplier;
 
         effectsCache.element26 = calculateEffects.element26();
-        global.strangeInfo.strange0Gain = player.progress.main >= 11 ? calculateEffects.strangeGain(true) : 1;
-        global.strangeInfo.strange1Gain = player.strangeness[5][8] >= 1 && player.inflation.vacuum ? calculateEffects.strangeGain(true, false) : 0;
+        global.strangeInfo.strange0Gain = player.progress.main >= 11 ? calculateEffects.strangeGain(true) : new Overlimit(1);
+        global.strangeInfo.strange1Gain = player.strangeness[5][8] >= 1 && player.inflation.vacuum ? calculateEffects.strangeGain(true, false) : new Overlimit(0);
     }
 };
 
@@ -2692,25 +2692,25 @@ const stageResetReward = (stageIndex: number) => {
         const conversion = (1 + player.tree[0][5]) * player.tree[0][5] / 50;
         if (stageIndex === 6) {
             const strangelets = calculateEffects.strangeGain(false, false);
-            player.strange[1].current += strangelets;
-            player.strange[1].total += strangelets;
+            player.strange[1].current.plus(strangelets);
+            player.strange[1].total.plus(strangelets);
             assignBuildingsProduction.strange1();
             if (challenge === null) {
-                exportReward[2] = Math.max(exportReward[2], strangelets) + strangelets * conversion;
+                exportReward[2] = exportReward[2].clone().max(strangelets).plus(strangelets.clone().multiply(conversion));
             } else if (challenge === 1) { assignBuildingsProduction.strange0(false); }
         } else {
             const quarks = stageIndex >= 4 ? global.strangeInfo.strange0Gain : calculateEffects.strangeGain(false);
-            const strangelets = stageIndex >= 4 ? global.strangeInfo.strange1Gain : 0;
-            player.strange[0].current += quarks;
-            player.strange[0].total += quarks;
+            const strangelets = stageIndex >= 4 ? global.strangeInfo.strange1Gain : new Overlimit(0);
+            player.strange[0].current.plus(quarks);
+            player.strange[0].total.plus(quarks);
             if (strangelets > 0) {
-                player.strange[1].current += strangelets;
-                player.strange[1].total += strangelets;
+                player.strange[1].current.plus(strangelets);
+                player.strange[1].total.plus(strangelets);
                 assignBuildingsProduction.strange1();
-                if (challenge === null) { exportReward[2] = Math.max(exportReward[2], strangelets) + strangelets * conversion; }
+                if (challenge === null) { exportReward[2] = exportReward[2].clone().max(strangelets).plus(strangelets.clone().multiply(conversion)); }
             }
             assignBuildingsProduction.strange0(stageIndex >= 4 ? false : undefined);
-            if (challenge === null) { exportReward[1] = Math.max(exportReward[1], quarks) + quarks * conversion; }
+            if (challenge === null) { exportReward[1] = exportReward[1].clone().max(quarks).plus(quarks.clone().multiply(conversion)); }
             if (stageIndex >= 4) {
                 const history = player.history.stage;
                 const storage = global.historyStorage.stage;
@@ -3371,8 +3371,8 @@ const awardMilestone = (index: number, stageIndex: number) => {
     const maxed = !player.inflation.vacuum && stageIndex < 6 && index < 2 && player.milestones[stageIndex][index] >= pointer.scaling[index].length;
     if (globalSave.toggles[6]) { Notify(`Milestone '${pointer.name[index]}' new tier completed${maxed ? ', Maxed' : ''}`); }
     if (!player.inflation.vacuum) {
-        player.strange[0].current++;
-        player.strange[0].total++;
+        player.strange[0].current.plus(1);
+        player.strange[0].total.plus(1);
         assignBuildingsProduction.strange0();
         if (maxed && index === 0) {
             if (stageIndex === 2 || stageIndex === 3) {
@@ -3439,8 +3439,8 @@ const awardVoidReward = (index: number): void => {
         if (excess) { progress = pointer[index]; }
         if (player.progress.void[index] < progress) { player.progress.void[index] = progress; }
         const totalProgress = pointer[1] + pointer[2] + pointer[3] + pointer[4] + pointer[5];
-        player.strange[0].current += totalProgress;
-        player.strange[0].total += totalProgress;
+        player.strange[0].current.plus(totalProgress);
+        player.strange[0].total.plus(totalProgress);
         assignBuildingsProduction.strange0();
 
         Notify(`New Void reward unlocked:\n${info.rewardText[0][index][progress - 1]}`);
