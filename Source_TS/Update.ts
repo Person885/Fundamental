@@ -1199,7 +1199,7 @@ export const visualUpdate = (ignoreOffline = false) => {
             const show2 = universes < 3 || showX;
             const show3 = universes < 5 || showX;
             const strangeletsUnlocked = vacuum ? strangeness[5][8] >= 1 : strangeness[6][3] >= 1;
-            getId('strange1').style.display = strangeletsUnlocked || player.strange[1].total > 0 ? '' : 'none';
+            getId('strange1').style.display = strangeletsUnlocked || player.strange[1].total.moreThan(0) ? '' : 'none';
             if (getId('strange0EffectsMain').style.display !== 'none') {
                 getId('strange0Effect1Level2').style.display = strangeness[1][6] >= 2 ? '' : 'none';
                 getId('strange0Effect2Level2').style.display = strangeness[2][6] >= 2 ? '' : 'none';
@@ -1441,7 +1441,7 @@ export const visualUpdate = (ignoreOffline = false) => {
             for (let i = 1; i < global.buildingsInfo.maxActive[active]; i++) {
                 getId(`building${i}Stats`).style.display = player.buildings[active][i].trueTotal.moreThan(0) ? '' : 'none';
             }
-            getId('strange1Stats').style.display = strangeletsUnlocked || player.strange[1].total > 0 ? '' : 'none';
+            getId('strange1Stats').style.display = strangeletsUnlocked || player.strange[1].total.moreThan(0) ? '' : 'none';
 
             getId('trueStarsStat').style.display = active === 4 || active === 5 ? '' : 'none';
             if (active === 1) {
