@@ -6,7 +6,7 @@ import type { globalType, playerType, vacuumStartType } from './Types';
 import { format, switchTab, updateCollapsePoints, visualProgressUnlocks } from './Update';
 
 export const player: playerType = {
-    version: 'v0.3.0',
+    version: 'v0.3.0.1m',
     fileName: 'FundamentalMod, [dateD.M.Y] [timeH-M-S], [stage]',
     stage: {
         current: 1,
@@ -2020,7 +2020,12 @@ export const updatePlayer = (load: playerType, decode = true): string => {
             for (const key in load) {
                 if (playerStart[key as keyof unknown] === undefined) { delete load[key as keyof unknown]; }
             }
-
+            if (load.version === 'v0.3.0') {
+                load.version === 'v0.3.0.1m'
+                load.strange[0] = new Overlimit(load.strange[0])
+                load.strange[1] = new Overlimit(load.strange[1])
+            }
+            
             /* Can be shortened */
             load.stage.peak[2] = 0;
             if (load.accretion.rank === 0) { load.buildings[3][0].current = '1e-19' as unknown as Overlimit; }
