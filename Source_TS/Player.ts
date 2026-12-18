@@ -2057,8 +2057,10 @@ export const updatePlayer = (load: playerType, decode = true): string => {
         }
         if (load.version === 'v0.3.0') {
                 load.version = 'v0.3.0.1m'
-                load.strange[0] = new Overlimit(load.strange[0])
-                load.strange[1] = new Overlimit(load.strange[1])
+                load.strange[0].current = new Overlimit(load.strange[0].current)
+                load.strange[0].total = new Overlimit(load.strange[0].total)
+                load.strange[1].current = new Overlimit(load.strange[1].current)
+                load.strange[1].total = new Overlimit(load.strange[1].total
         }
 
         if (load.version !== playerStart.version) {
