@@ -357,7 +357,7 @@ export const global: globalType = {
     strangeInfo: {
         name: ['Strange quarks', 'Strangelets'],
         stageBoost: [1, 1, 1, 1, 1, 1],
-        strangeletsInfo: [0, 1],
+        strangeletsInfo: [new Overlimit(0), new Overlimit(1)],
         strange0Gain: new Overlimit(0),
         strange1Gain: new Overlimit(0)
     },
