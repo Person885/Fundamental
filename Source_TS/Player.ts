@@ -86,11 +86,11 @@ export const player: playerType = {
     ],
     strange: [
         {
-            current: 0,
-            total: 0
+            current: new Overlimit(0),
+            total: new Overlimit(0)
         }, {
-            current: 0,
-            total: 0
+            current: new Overlimit(0),
+            total: new Overlimit(0)
         }
     ],
     cosmon: [{
@@ -358,8 +358,8 @@ export const global: globalType = {
         name: ['Strange quarks', 'Strangelets'],
         stageBoost: [1, 1, 1, 1, 1, 1],
         strangeletsInfo: [0, 1],
-        strange0Gain: 0,
-        strange1Gain: 0
+        strange0Gain: new Overlimit(0),
+        strange1Gain: new Overlimit(0)
     },
     upgradesInfo: [
         {} as globalType['upgradesInfo'][0], { //Stage 1
