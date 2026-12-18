@@ -2717,7 +2717,7 @@ const stageResetReward = (stageIndex: number) => {
                 const history = player.history.stage;
                 const storage = global.historyStorage.stage;
                 storage.unshift([player.time.stage, quarks, strangelets, stage.peak[0], stage.peak[1]]);
-                if (quarks.clone().divide(player.time.stage).moreThan(new Overlimit(history.best[1]).divide(history.best[0])) { history.best = cloneArray(storage[0]); }
+                if (quarks.clone().divide(player.time.stage).moreThan(new Overlimit(history.best[1]).divide(history.best[0]))) { history.best = cloneArray(storage[0]); }
                 if (storage.length > 100) { storage.length = 100; }
             }
         }
