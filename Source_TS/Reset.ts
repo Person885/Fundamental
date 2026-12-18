@@ -3,7 +3,7 @@ import { cloneArray, loadoutsFinal, playerStart } from './Main';
 import { global, player } from './Player';
 import { assignMaxLevel, assignUpgradeCost, assignMilestoneInformation, assignBuildingsProduction, assignResetInformation, assignChallengeInformation, calculateEffects, buyStrangeness } from './Stage';
 import { stageUpdate, switchTab } from './Update';
-import { Overlimit } from './Limit'
+import Overlimit from './Limit'
 
 export const reset = (type: 'discharge' | 'vaporization' | 'rank' | 'collapse' | 'galaxy', stageIndex: number[]) => {
     const dischargeInfo = global.dischargeInfo;
