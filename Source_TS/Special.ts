@@ -1638,7 +1638,7 @@ export const checkProgress = () => {
         if (progress === 18) { return; }
         if (player.merge.resets >= 1) { return progressUp(18, 8); }
         if (progress === 17) { return; }
-        if (player.strange[0].total > 0) { return progressUp(17, 7); }
+        if (player.strange[0].total.moreThan(0)) { return progressUp(17, 7); }
         if (progress === 16) { return; }
         if (player.stage.current >= 5) { return progressUp(16); }
         if (progress === 15) { return; }
@@ -1652,7 +1652,7 @@ export const checkProgress = () => {
         if (progress === 12) { return; }
         if (player.stage.resets >= 5) { return progressUp(12); }
         if (progress === 11) { return; }
-        if (player.strange[0].total > 0) { return progressUp(11); }
+        if (player.strange[0].total.moreThan(0)) { return progressUp(11); }
         if (progress === 10) { return; }
         if (player.stage.active >= 5) { return progressUp(10, 5); }
         if (progress === 9) { return; }
