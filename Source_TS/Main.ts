@@ -2012,16 +2012,16 @@ try { //Start everything
             exportReward[3] = Math.max(exportReward[3] - value, 0);
         }
         if (exportReward[2] > 0) {
-            const value = exportReward[2] / claimPer * conversion;
-            player.strange[1].current += value;
-            player.strange[1].total += value;
-            exportReward[2] = Math.max(exportReward[2] - value, 0);
+            const value = new Overlimit(exportReward[2]).divide(claimPer).plus(1).multiply(conversion);
+            player.strange[1].current.plus(value);
+            player.strange[1].total.plus(value);
+            exportReward[2] = exportReward[2].minus(value).max(0);
             assignBuildingsProduction.strange1();
         } {
-            const value = (exportReward[1] / claimPer + 1) * conversion;
-            player.strange[0].current += value;
-            player.strange[0].total += value;
-            exportReward[1] = Math.max(exportReward[1] - value, 0);
+            const value = new Overlimit(exportReward[1]).divide(claimPer).plus(1).multiply(conversion);
+            player.strange[0].current.plus(value);
+            player.strange[0].total.plus(value);
+            exportReward[1] = exportReward[1].subtract(value).max(0);
             assignBuildingsProduction.strange0();
         }
         exportReward[0] = 0;
