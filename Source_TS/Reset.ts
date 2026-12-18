@@ -355,8 +355,8 @@ export const resetVacuum = (level = 0) => {
     if (universes >= 21 || (universes >= 5 && vacuum)) { player.strangeness[5][9] = 1; }
     if (universes >= 8) { player.strangeness[5][6] = vacuum ? 1 : 2; }
     for (let i = 0; i < startStrange.length; i++) {
-        player.strange[i].current = startStrange[i];
-        player.strange[i].total = startStrange[i];
+        player.strange[i].current = new Overlimit(startStrange[i]);
+        player.strange[i].total = new Overlimit(startStrange[i]);
     }
     resetDarkness();
 
