@@ -942,6 +942,7 @@ export const assignBuildingsProduction = {
         stageBoost[3] = new Overlimit(strangeQuarks).power(vacuum ? 0.68 : 0.76);
         stageBoost[4] = new Overlimit(strangeQuarks).power(iron ? 0.32 : 0.16);
         stageBoost[5] = new Overlimit(strangeQuarks).power(0.07);
+        console.log(player.strange[0])
     },
     /** Strangelets */
     strange1: () => {
@@ -950,6 +951,7 @@ export const assignBuildingsProduction = {
 
         information[0] = strangelets.clone().plus(2).log(2).minus(1).divide(100);
         information[1] = strangelets.clone().power(0.5).divide(80).plus(1)
+        console.log(player.strange[1])
     }
 };
 
