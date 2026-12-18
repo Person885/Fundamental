@@ -515,7 +515,7 @@ export const calculateEffects: calculateEffectsType = {
         let base = vacuum ?
             (!quarks ? new Overlimit(0) : player.strangeness[5][3] >= 1 ? new Overlimit(5) : new Overlimit(4)) :
             (player.milestones[1][0] >= 6 ? new Overlimit(2) : new Overlimit(1));
-        if (interstellar) { base = (base.clone().plus(effectsCache.element26).multiply(effectsCache.strangeMiltipliers); }
+        if (interstellar) { base = (base.clone().plus(effectsCache.element26).multiply(effectsCache.strangeMiltipliers)); }
         if (quarks) {
             base.multiply(1.05 ** player.strangeness[5][2]).multiply(calculateEffects.T0Inflation2() ** player.tree[0][2]) * (1.2 ** player.tree[1][1]);
             if (player.challenges.active === 1) {
