@@ -527,7 +527,7 @@ export const calculateEffects: calculateEffectsType = {
             if (!vacuum && player.strangeness[6][4] >= 1) { base.plus(player.stage.resets); }
             base.multiply((1.4 ** player.strangeness[6][1]) * (calculateEffects.T0Inflation2() ** player.tree[0][6]) * (1.6 ** player.tree[1][2]));
         }
-        return base.clone().multiply(global.strangeInfo.strangeletsInfo[1] * effectsCache.T0Inflation3);
+        return base.clone().multiply(global.strangeInfo.strangeletsInfo[1].clone().multiply(effectsCache.T0Inflation3));
     },
     cosmonGain: (bigRip = player.inflation.vacuum && player.darkness.energy >= 1000) => {
         let base = bigRip ? player.verses[0].current : global.versesInfo.true;
@@ -1433,14 +1433,14 @@ const gainBuildings = (get: number, stageIndex: number, time: number) => {
 };
 const gainStrange = (get: 0 | 1, time: number) => {
     const strange = player.strange[get];
-    const add = global.strangeInfo.strangeletsInfo[0] * (global.strangeInfo[`strange${get}Gain`] / player.time.stage) * time;
-    if (add === 0) { return; }
+    const add = global.strangeInfo.strangeletsInfo[0].clone().multiply(global.strangeInfo[`strange${get}Gain`].clone().divide(player.time.stage)).multiply(time);
+    if (add.toNumber() === 0) { return; }
     if (!isFinite(add)) {
         errorNotify(`Error encountered, couldn't gain ${add} of ${global.strangeInfo.name[get]}`);
         return;
     }
-    strange.current += add;
-    strange.total += add;
+    strange.current.plus(add);
+    strange.total.plus(add);
     assignBuildingsProduction[`strange${get}`]();
 };
 const gainTachyons = (time: number) => {
