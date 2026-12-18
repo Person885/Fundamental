@@ -2020,11 +2020,7 @@ export const updatePlayer = (load: playerType, decode = true): string => {
             for (const key in load) {
                 if (playerStart[key as keyof unknown] === undefined) { delete load[key as keyof unknown]; }
             }
-            if (load.version === 'v0.3.0') {
-                load.version === 'v0.3.0.1m'
-                load.strange[0] = new Overlimit(load.strange[0])
-                load.strange[1] = new Overlimit(load.strange[1])
-            }
+            
             
             /* Can be shortened */
             load.stage.peak[2] = 0;
@@ -2058,6 +2054,11 @@ export const updatePlayer = (load: playerType, decode = true): string => {
             load.cosmon[0].current = load.cosmon[0].total;
             delete load.darkness['active' as keyof unknown];
             delete load.verses[0]['other' as keyof unknown];
+        }
+        if (load.version === 'v0.3.0') {
+                load.version === 'v0.3.0.1m'
+                load.strange[0] = new Overlimit(load.strange[0])
+                load.strange[1] = new Overlimit(load.strange[1])
         }
 
         if (load.version !== playerStart.version) {
