@@ -2698,7 +2698,7 @@ const stageResetReward = (stageIndex: number) => {
             player.strange[1].total.plus(strangelets);
             assignBuildingsProduction.strange1();
             if (challenge === null) {
-                exportReward[2] = exportReward[2].clone().max(strangelets).plus(strangelets.clone().multiply(conversion));
+                exportReward[2] = new Overlimit(exportReward[2]).max(strangelets).plus(strangelets.clone().multiply(conversion));
             } else if (challenge === 1) { assignBuildingsProduction.strange0(false); }
         } else {
             const quarks = stageIndex >= 4 ? global.strangeInfo.strange0Gain : calculateEffects.strangeGain(false);
@@ -2709,15 +2709,15 @@ const stageResetReward = (stageIndex: number) => {
                 player.strange[1].current.plus(strangelets);
                 player.strange[1].total.plus(strangelets);
                 assignBuildingsProduction.strange1();
-                if (challenge === null) { exportReward[2] = exportReward[2].clone().max(strangelets).plus(strangelets.clone().multiply(conversion)); }
+                if (challenge === null) { exportReward[2] = new Overlimit(exportReward[2]).max(strangelets).plus(strangelets.clone().multiply(conversion)); }
             }
             assignBuildingsProduction.strange0(stageIndex >= 4 ? false : undefined);
-            if (challenge === null) { exportReward[1] = exportReward[1].clone().max(quarks).plus(quarks.clone().multiply(conversion)); }
+            if (challenge === null) { exportReward[1] = new Overlimit(exportReward[1]).max(quarks).plus(quarks.clone().multiply(conversion)); }
             if (stageIndex >= 4) {
                 const history = player.history.stage;
                 const storage = global.historyStorage.stage;
                 storage.unshift([player.time.stage, quarks, strangelets, stage.peak[0], stage.peak[1]]);
-                if (quarks / player.time.stage > history.best[1] / history.best[0]) { history.best = cloneArray(storage[0]); }
+                if (quarks.clone().divide(player.time.stage).moreThan(new Overlimit(history.best[1]).divide(history.best[0])) { history.best = cloneArray(storage[0]); }
                 if (storage.length > 100) { storage.length = 100; }
             }
         }
