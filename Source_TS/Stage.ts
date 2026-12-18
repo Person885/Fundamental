@@ -948,7 +948,7 @@ export const assignBuildingsProduction = {
         const information = global.strangeInfo.strangeletsInfo;
         const strangelets = player.strange[1].current;
 
-        information[0] = (strangelets.clone().plus(2).log(2).minus(1).divide(100);
+        information[0] = strangelets.clone().plus(2).log(2).minus(1).divide(100);
         information[1] = strangelets.clone().power(0.5).divide(80).plus(1)
     }
 };
