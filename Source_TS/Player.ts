@@ -2056,7 +2056,7 @@ export const updatePlayer = (load: playerType, decode = true): string => {
             delete load.verses[0]['other' as keyof unknown];
         }
         if (load.version === 'v0.3.0') {
-                load.version === 'v0.3.0.1m'
+                load.version = 'v0.3.0.1m'
                 load.strange[0] = new Overlimit(load.strange[0])
                 load.strange[1] = new Overlimit(load.strange[1])
         }
