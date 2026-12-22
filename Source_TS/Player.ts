@@ -2136,6 +2136,10 @@ export const updatePlayer = (load: playerType, decode = true): string => {
             building.trueTotal = new Overlimit(building.trueTotal);
         }
     }
+    load.strange[0].current = new Overlimit(load.strange[0].current)
+    load.strange[0].total = new Overlimit(load.strange[0].total)
+    load.strange[1].current = new Overlimit(load.strange[1].current)
+    load.strange[1].total = new Overlimit(load.strange[1].total)
     Object.assign(player, load);
 
     /* Final preparations */
