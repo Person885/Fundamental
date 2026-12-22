@@ -232,7 +232,7 @@ export const calculateEffects: calculateEffectsType = {
     S1Extra1: (level = player.researchesExtra[1][1]) => level >= 4 ? 1.1 : level >= 3 ? 1.2 : 2 - 0.3 * level,
     S1Extra3: (level = player.researchesExtra[1][3]) => level / 20,
     S1Extra4: (research = player.researchesExtra[1][5]) => (new Overlimit(global.dischargeInfo.base).plus(calculateEffects.effectiveEnergy().clone().power(0.1))).multiply((research + 1)).divide(100).plus(1),
-    preonsHardcap: (laterPreons = (calculateEffects.effectiveEnergy().power(calculateEffects.S1Extra3())) => new Overlimit(assignBuildingsProduction.S3Build1()).multiply(1e14 * effectsCache.S1SolarDelay).multiply(laterPreons),
+    preonsHardcap: (laterPreons = (calculateEffects.effectiveEnergy().power(calculateEffects.S1Extra3()))) => new Overlimit(assignBuildingsProduction.S3Build1()).multiply(1e14 * effectsCache.S1SolarDelay).multiply(laterPreons),
     clouds: (post = false) => {
         let effect = player.vaporization.clouds + 1;
         if (post) { effect += global.vaporizationInfo.get; }
