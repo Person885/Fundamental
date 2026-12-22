@@ -627,7 +627,7 @@ export const assignBuildingsProduction = {
         let multiplier = assignBuildingsProduction.S1Build5().log(calculateEffects.S1Extra1()).toNumber() * (1.4 ** player.tree[2][0]);
         if (multiplier < 0) { multiplier = 0; }
         multiplier *= (calculateEffects.S1Research2() ** player.researches[1][2]) * (calculateEffects.S1Research5() ** player.researches[1][5]);
-        if (player.upgrades[1][9] === 1) { multiplier *= calculateEffects.S1Upgrade9(); }
+        if (player.upgrades[1][9] === 1) { multiplier *= calculateEffects.S1Upgrade9().clone().toNumber(); }
         if (player.inflation.vacuum) { multiplier *= assignBuildingsProduction.S2Build1(); }
         if (player.strangeness[1][6] >= 2) { multiplier *= global.strangeInfo.stageBoost[1]; }
         if (multiplier > 1e300) { multiplier = 1e300; }
