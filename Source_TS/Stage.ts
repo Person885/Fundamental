@@ -1436,7 +1436,7 @@ const gainBuildings = (get: number, stageIndex: number, time: number) => {
 const gainStrange = (get: 0 | 1, time: number) => {
     const strange = player.strange[get];
     const add = global.strangeInfo.strangeletsInfo[0].clone().multiply(global.strangeInfo[`strange${get}Gain`].clone().divide(player.time.stage)).multiply(time);
-    if (add.toNumber() === 0) { return; }
+    if (add.clone().toNumber() === 0) { return; }
     if (!isFinite(add)) {
         errorNotify(`Error encountered, couldn't gain ${add} of ${global.strangeInfo.name[get]}`);
         return;
