@@ -1387,7 +1387,7 @@ export const global: globalType = {
                 () => player.discharge.current
             ],
             need: [],
-            reward: [0, 0, 0],
+            reward: [new Overlimit(0), 0, 0],
             scaling: [
                 [1e152, 1e158, 1e164, 1e170, 1e178, 1e190],
                 [23800, 24600, 25800, 27000, 28200, 29600],
