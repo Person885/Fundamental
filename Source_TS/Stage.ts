@@ -366,10 +366,13 @@ export const calculateEffects: calculateEffectsType = {
     },
     S4Shared: () => {
         const multiplier = new Overlimit(calculateEffects.S4Research1()).power(global.collapseInfo.trueStars);
+        console.log(multiplier)
         if (player.elements[24] >= 1) { multiplier.multiply(calculateEffects.element24()); }
+        console.log(multiplier)
         if (player.inflation.vacuum) {
             if (player.researchesExtra[1][4] >= 1) { multiplier.multiply(new Overlimit(calculateEffects.S1Extra4()).power(global.dischargeInfo.total)); }
         }
+        console.log(multiplier)
         return multiplier;
     },
     S4Research0_base: (disc = player.researches[4][2]) => (14 + disc) / 10,
