@@ -3307,7 +3307,7 @@ export const assignMilestoneInformation = (index: number, stageIndex: number) =>
                 pointer.reward[0] = new Overlimit(1.05).power(level);
             } else {
                 pointer.need[1].setValue(24000 + 24000 * level);
-                pointer.reward[1] = 1.03 ** level;
+                pointer.reward[1] = new Overlimit(1.03).power(level);
             }
         } else if (stageIndex === 2) {
             if (index === 0) {
