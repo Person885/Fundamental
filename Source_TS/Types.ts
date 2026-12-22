@@ -143,8 +143,8 @@ export interface playerType {
         lowest: number[]
     }, ...verse[]]
     strange: Array<{
-        current: number
-        total: number
+        current: Overlimit
+        total: Overlimit 
     }>
     cosmon: Array<{
         current: number
@@ -419,9 +419,9 @@ export interface globalType {
         name: string[]
         stageBoost: number[]
         /** [Producing, Improving] */
-        strangeletsInfo: [number, number]
-        strange0Gain: number
-        strange1Gain: number
+        strangeletsInfo: [Overlimit, Overlimit]
+        strange0Gain: Overlimit
+        strange1Gain: Overlimit
     }
     upgradesInfo: [upgrade, upgrageAlt, ...upgrade[]]
     researchesInfo: [research, researchAlt, ...research[]]
