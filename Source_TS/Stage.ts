@@ -179,10 +179,10 @@ export const randomValue = (min: number, max: number): number => Math.floor(Math
 
 export const calculateEffects: calculateEffectsType = {
     effectiveEnergy: () => {
-        let energy = player.discharge.energy;
-        if (player.upgrades[1][10] === 1) { energy *= 2; }
-        if (player.inflation.vacuum && player.tree[0][4] >= 1) { energy *= global.milestonesInfo[1].reward[1]; }
-        return energy + 1;
+        let energy = new Overlimit(player.discharge.energy);
+        if (player.upgrades[1][10] === 1) { energy.multiply(2); }
+        if (player.inflation.vacuum && player.tree[0][4] >= 1) { energy.multiply(global.milestonesInfo[1].reward[1]); }
+        return energy.clone().plus(1);
     },
     effectiveGoals: () => {
         let goals = player.discharge.current + (player.strangeness[1][3] / 2) + (player.tree[0][7] * 3);
@@ -220,7 +220,7 @@ export const calculateEffects: calculateEffectsType = {
     },
     S1Upgrade9: () => {
         let effect = calculateEffects.effectiveEnergy();
-        if (player.upgrades[1][10] !== 1) { effect **= 0.5; }
+        if (player.upgrades[1][10] !== 1) { effect.power(0.5); }
         return effect;
     },
     S1Research2: (level = player.strangeness[1][1]) => 20 + (level * (player.inflation.vacuum ? (player.tree[1][5] >= 3 ? 2 : 1.5) : 1)),
@@ -231,8 +231,8 @@ export const calculateEffects: calculateEffectsType = {
     },
     S1Extra1: (level = player.researchesExtra[1][1]) => level >= 4 ? 1.1 : level >= 3 ? 1.2 : 2 - 0.3 * level,
     S1Extra3: (level = player.researchesExtra[1][3]) => level / 20,
-    S1Extra4: (research = player.researchesExtra[1][5]) => (global.dischargeInfo.base + calculateEffects.effectiveEnergy() ** 0.1) * (research + 1) / 100 + 1,
-    preonsHardcap: (laterPreons = calculateEffects.effectiveEnergy() ** calculateEffects.S1Extra3()) => new Overlimit(assignBuildingsProduction.S3Build1()).multiply(1e14 * laterPreons * effectsCache.S1SolarDelay),
+    S1Extra4: (research = player.researchesExtra[1][5]) => (new Overlimit(global.dischargeInfo.base).plus(calculateEffects.effectiveEnergy().clone().power(0.1))).multiply((research + 1)).divide(100).plus(1),
+    preonsHardcap: (laterPreons = (calculateEffects.effectiveEnergy().power(calculateEffects.S1Extra3())) => new Overlimit(assignBuildingsProduction.S3Build1()).multiply(1e14 * effectsCache.S1SolarDelay).multiply(laterPreons),
     clouds: (post = false) => {
         let effect = player.vaporization.clouds + 1;
         if (post) { effect += global.vaporizationInfo.get; }
@@ -583,9 +583,9 @@ export const assignBuildingsProduction = {
     S1Build1: (noHardcap = false): Overlimit => {
         const structure = player.buildings[1][1];
 
-        const laterPreons = calculateEffects.effectiveEnergy() ** calculateEffects.S1Extra3();
+        const laterPreons = calculateEffects.effectiveEnergy().power(calculateEffects.S1Extra3());
         let multiplierList;
-        let multiplier = 6e-4 * effectsCache.microworld * laterPreons * (1.4 ** player.tree[2][0]);
+        let multiplier = 6e-4 * effectsCache.microworld * laterPreons.clone().toNumber() * (1.4 ** player.tree[2][0]);
         const preonsExcess = new Overlimit(structure.current).minus(structure.true);
         if (preonsExcess.moreThan(1)) {
             multiplierList = preonsExcess.power(0.11).plus(structure.true);
@@ -3301,7 +3301,7 @@ export const assignMilestoneInformation = (index: number, stageIndex: number) =>
         if (stageIndex === 1) {
             if (index === 0) {
                 pointer.need[0].setValue(1e24).power(level).multiply(1e24);
-                pointer.reward[0] = 1.05 ** level;
+                pointer.reward[0] = new Overlimit(1.05).power(level);
             } else {
                 pointer.need[1].setValue(24000 + 24000 * level);
                 pointer.reward[1] = 1.03 ** level;
