@@ -2021,7 +2021,7 @@ try { //Start everything
             const value = new Overlimit(exportReward[1]).divide(claimPer).plus(1).multiply(conversion);
             player.strange[0].current.plus(value);
             player.strange[0].total.plus(value);
-            exportReward[1] = exportReward[1].subtract(value).max(0);
+            exportReward[1] = exportReward[1].minus(value).max(0);
             assignBuildingsProduction.strange0();
         }
         exportReward[0] = 0;
