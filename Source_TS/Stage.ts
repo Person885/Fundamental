@@ -3332,7 +3332,7 @@ export const assignMilestoneInformation = (index: number, stageIndex: number) =>
             } else {
                 const base = player.tree[1][7] >= 1 ? 35 : 28;
                 pointer.need[1].setValue(base + base * level);
-                pointer.reward[1] = 1.01 ** level;
+                pointer.reward[1] = Math.min(1.01 ** level, 1e230);
             }
         } else /*if (stageIndex === 5)*/ {
             if (index === 0) {
